@@ -1,6 +1,10 @@
 import React,{useState} from 'react'
 import { useNavigate, Link } from 'react-router'
+import "../auth.form.scss"
 import { useAuth } from '../hooks/useAuth'
+import AuthLayout, { AuthField, PasswordField } from '../components/AuthLayout'
+import LoadingScreen from '../../../components/LoadingScreen'
+import { UserIcon, MailIcon, LockIcon, ArrowRightIcon } from '../../../components/Icons'
 
 const Register = () => {
 
@@ -10,7 +14,7 @@ const Register = () => {
     const [ password, setPassword ] = useState("")
 
     const {loading,handleRegister} = useAuth()
-    
+
     const handleSubmit = async (e) => {
         e.preventDefault()
         await handleRegister({username,email,password})
@@ -18,42 +22,50 @@ const Register = () => {
     }
 
     if(loading){
-        return (<main><h1>Loading.......</h1></main>)
+        return (<LoadingScreen title='Creating your account…' />)
     }
 
     return (
-        <main>
-            <div className="form-container">
-                <h1>Register</h1>
+        <AuthLayout
+            title='Create your account'
+            subtitle='Get a personalised interview plan in minutes.'
+            footer={<>Already have an account?<Link to={"/login"} >Log in</Link></>}
+        >
+            <form onSubmit={handleSubmit}>
+                <AuthField
+                    id='username'
+                    label='Username'
+                    icon={<UserIcon />}
+                    onChange={(e) => { setUsername(e.target.value) }}
+                    type='text'
+                    autoComplete='username'
+                    placeholder='Choose a username'
+                    required
+                />
+                <AuthField
+                    id='email'
+                    label='Email'
+                    icon={<MailIcon />}
+                    onChange={(e) => { setEmail(e.target.value) }}
+                    type='email'
+                    autoComplete='email'
+                    placeholder='you@example.com'
+                    required
+                />
+                <PasswordField
+                    icon={<LockIcon />}
+                    onChange={(e) => { setPassword(e.target.value) }}
+                    autoComplete='new-password'
+                    placeholder='Create a password'
+                    required
+                />
 
-                <form onSubmit={handleSubmit}>
-
-                    <div className="input-group">
-                        <label htmlFor="username">Username</label>
-                        <input
-                            onChange={(e) => { setUsername(e.target.value) }}
-                            type="text" id="username" name='username' placeholder='Enter username' />
-                    </div>
-                    <div className="input-group">
-                        <label htmlFor="email">Email</label>
-                        <input
-                            onChange={(e) => { setEmail(e.target.value) }}
-                            type="email" id="email" name='email' placeholder='Enter email address' />
-                    </div>
-                    <div className="input-group">
-                        <label htmlFor="password">Password</label>
-                        <input
-                            onChange={(e) => { setPassword(e.target.value) }}
-                            type="password" id="password" name='password' placeholder='Enter password' />
-                    </div>
-
-                    <button className='button primary-button' >Register</button>
-
-                </form>
-
-                <p>Already have an account? <Link to={"/login"} >Login</Link> </p>
-            </div>
-        </main>
+                <button className='button primary-button button--lg button--block' >
+                    Create account
+                    <ArrowRightIcon />
+                </button>
+            </form>
+        </AuthLayout>
     )
 }
 

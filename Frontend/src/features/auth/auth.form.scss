@@ -1,44 +1,163 @@
-main{
+// Auth pages (Login / Register). Scoped to .auth-page so it no longer leaks
+// into other <main> elements.
+
+.auth-page {
     min-height: 100vh;
+    min-height: 100dvh;
     width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background-color: var(--color-bg);
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-
-    .form-container{
-        min-width: 350px;
-
+    // ── Brand panel ──
+    &__brand {
+        position: relative;
         display: flex;
         flex-direction: column;
-        gap: 1rem;
-    }
+        justify-content: space-between;
+        gap: var(--space-10);
+        padding: var(--space-10) clamp(var(--space-8), 5vw, var(--space-16));
+        border-right: 1px solid var(--color-border);
+        overflow: hidden;
+        background-color: var(--color-surface);
 
-    form{
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    .input-group{
-        display: flex;
-        flex-direction: column;
-
-        gap: 0.5rem;
-
-
-        input{
-            border: none;
-            outline: none;
-            padding-inline: 1rem;
-            padding-block: 0.75rem;
-            border-radius: 0.75rem;
+        > * {
+            position: relative;
         }
     }
 
-    a{
-        color: #e1034d;
-        text-decoration: none;
+    &__pitch {
+        max-width: 460px;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-5);
+
+        // hairline accent rule above the headline
+        &::before {
+            content: "";
+            width: 40px;
+            height: 1px;
+            background-color: var(--color-accent);
+        }
+
+        h2 {
+            font-size: var(--text-4xl);
+            letter-spacing: -0.01em;
+        }
+
+        p {
+            color: var(--color-text-muted);
+            font-size: var(--text-lg);
+            line-height: var(--leading-normal);
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            margin-top: var(--space-2);
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            color: var(--color-text);
+            font-size: var(--text-base);
+
+            span {
+                display: grid;
+                place-items: center;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background-color: rgb(var(--accent-rgb) / 0.18);
+                color: var(--color-primary-soft);
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    &__fineprint {
+        color: var(--color-text-subtle);
+        font-size: var(--text-sm);
+    }
+
+    // ── Form panel ──
+    &__panel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-10) var(--space-6);
+    }
+
+    &__mobile-brand {
+        display: none;
+        margin-bottom: var(--space-2);
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 400px;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-6);
+        animation: fade-up var(--duration-slow) var(--ease-out) both;
+
+        &__header {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+
+            h1 {
+                font-size: var(--text-3xl);
+                letter-spacing: -0.01em;
+            }
+
+            p {
+                color: var(--color-text-muted);
+                font-size: var(--text-base);
+            }
+        }
+
+        &__footer {
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+
+            a {
+                font-weight: 600;
+                margin-left: var(--space-1);
+            }
+        }
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-5);
+
+        .button {
+            margin-top: var(--space-2);
+        }
+    }
+
+    // ── Responsive ──
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+
+        &__brand {
+            display: none;
+        }
+
+        &__mobile-brand {
+            display: block;
+        }
+
+        &__panel {
+            align-items: flex-start;
+            padding-top: clamp(var(--space-10), 12vh, var(--space-16));
+        }
     }
 }
