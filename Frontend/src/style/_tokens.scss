@@ -1,0 +1,102 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Design tokens
+// Source: UI UX Pro Max
+//   Style:   Minimalism & Swiss Style ("avoid shadows and gradients")
+//   Palette: Luxury / Premium Brand, "premium black + gold accent"
+//            (#1C1917 / #A16207), translated to a warm dark theme with
+//            desaturated tonal variants (color-dark-mode)
+//   Type:    "Classic Elegant" pairing: Playfair Display / Inter
+//   Motion:  subtle, 150–300ms, reduced-motion respected
+// ─────────────────────────────────────────────────────────────────────────────
+
+:root {
+    color-scheme: dark;
+
+    // ── Channels (for translucent tints: rgb(var(--accent-rgb) / 0.12)) ──
+    --bg-rgb: 12 10 9;
+    --accent-rgb: 201 168 106;
+    --success-rgb: 134 179 142;
+    --warning-rgb: 214 158 86;
+    --danger-rgb: 208 122 106;
+    --info-rgb: 150 170 190;
+
+    // ── Surfaces (warm stone) ──
+    --color-bg: #0c0a09;
+    --color-surface: #141211;
+    --color-surface-2: #1b1917;
+    --color-surface-3: #24211e;
+    --color-border: #2b2724;
+    --color-border-strong: #3d3833;
+
+    // ── Text (all ≥ 4.5:1 on --color-surface) ──
+    --color-text: #f3efe7;          // warm ivory
+    --color-text-muted: #a9a29a;
+    --color-text-subtle: #8c857d;
+
+    // ── Brand ──
+    --color-primary: #f3efe7;        // ivory fill for primary actions
+    --color-on-primary: #0c0a09;
+    --color-primary-hover: #ffffff;
+    --color-primary-soft: #c9a86a;   // gold accent for text, icons, active states
+    --color-accent: #c9a86a;
+    --color-accent-soft: #dcc394;
+
+    // ── Semantic (muted, not neon) ──
+    --color-success: #86b38e;        // sage
+    --color-warning: #d69e56;        // amber
+    --color-danger: #d07a6a;         // terracotta
+    --color-info: #96aabe;           // slate blue
+    --color-ring: #c9a86a;
+
+    // ── Typography ──
+    --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+    --font-heading: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --text-xs: 0.75rem;    // 12
+    --text-sm: 0.875rem;   // 14
+    --text-base: 1rem;     // 16
+    --text-lg: 1.125rem;   // 18
+    --text-xl: 1.25rem;    // 20
+    --text-2xl: 1.5rem;    // 24
+    --text-3xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.375rem);
+    --text-4xl: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
+
+    --leading-tight: 1.15;
+    --leading-snug: 1.4;
+    --leading-normal: 1.6;
+
+    // ── Spacing (4px base) ──
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    // ── Radius (restrained) ──
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 10px;
+    --radius-xl: 14px;
+    --radius-pill: 999px;
+
+    // ── Elevation (used sparingly; borders do most of the work) ──
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+    --shadow-md: 0 6px 16px -6px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 20px 40px -20px rgb(0 0 0 / 0.6);
+
+    // ── Motion ──
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --duration-fast: 150ms;
+    --duration-base: 200ms;
+    --duration-slow: 300ms;
+
+    // ── Layout ──
+    --container: 1200px;
+    --header-height: 64px;
+}
